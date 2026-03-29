@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🔴 Not Viewed</h2>
+
+    {% for id, d in doubts %}
+        {% if d[3] == "Not Viewed" %}
+        <div class="doubt-card">
+            <p><b>Q:</b> {{ d[0] }}</p>
+            <span class="badge">{{ d[1] }}</span>
+
+            <form action="/reply/{{ id }}" method="POST">
+                <textarea name="answer" placeholder="Write reply..." required></textarea>
+                <button>Submit Reply</button>
+            </form>
+        </div>
+        {% endif %}
+    {% endfor %}
+
+    <h2>🟢 Viewed</h2>
+
+    {% for id, d in doubts %}
+        {% if d[3] == "Viewed" %}
+        <div class="doubt-card">
+            <p><b>Q:</b> {{ d[0] }}</p>
+            <p><b>Answer:</b> {{ d[2] }}</p>
+        </div>
+        {% endif %}
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

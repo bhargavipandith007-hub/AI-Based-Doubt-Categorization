@@ -1,0 +1,44 @@
+<h1>🎓 Student Dashboard</h1>
+<link rel="stylesheet" href="/static/style.css">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="doubt-card">
+        <form action="/submit" method="POST">
+            <textarea name="question" placeholder="Ask your doubt..." required></textarea>
+            <button>Submit</button>
+        </form>
+
+        <br>
+        <a href="/login"><button>Teacher Login</button></a>
+    </div>
+
+    <h2>Previous Doubts</h2>
+
+    {% for d in doubts %}
+    <div class="doubt-card">
+        <p><b>Q:</b> {{ d[0] }}</p>
+        <span class="badge">{{ d[1] }}</span>
+
+        <p>
+        {% if d[2] %}
+            <b>Answer:</b> {{ d[2] }}
+        {% else %}
+            Waiting for reply...
+        {% endif %}
+        </p>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
